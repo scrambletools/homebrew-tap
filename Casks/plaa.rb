@@ -1,9 +1,9 @@
 cask "plaa" do
   arch arm: "arm64", intel: "x86_64"
 
-  version "0.7.1"
-  sha256 arm:   "5c83f902e0b9ca153b7a6b0f743ab96a65f3af50f4f01d93bcd6eaabe96f7535",
-         intel: "2adca31bb1d31d544a1d288de74eb179fb0ffb95931a539be111c3a8e9d0af12"
+  version "0.8.0"
+  sha256 arm:   "edf095e74f74ccd8ebe5975bcceabbdeedb04c9127b958816c3b467354dd44f2",
+         intel: "8b35ac5e2bdd7daa9e6bb3dd8031d1c930d1a016c4e076a3929296fcf0029aff"
 
   url "https://github.com/scrambletools/plaa/releases/download/v#{version}/plaa-#{version}-#{arch}.pkg"
   name "plaa"
