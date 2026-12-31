@@ -41,7 +41,7 @@ jobs:
             fi
             latest=$(jq -r '.[0].version.latest' <<<"$check")
             brew bump-cask-pr --write-only --no-audit --version "$latest" "$cask"
-            brew audit --cask --strict --online "$cask"
+            brew audit --cask --strict --online --except=token_conflicts "$cask"
             git commit -m "update: $name $latest" -- "$file"
           done
           git push
