@@ -15,7 +15,7 @@ cask "foon" do
     strategy :github_latest
   end
 
-  depends_on :macos
+  depends_on macos: :sequoia
 
   app "foon.app"
 
