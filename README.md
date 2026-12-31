@@ -8,6 +8,8 @@ notarized macOS build from the app's own GitHub release.
 | [prev](https://prev.run) | View, mark up and sign PDFs and images | `brew install --cask scrambletools/tap/prev` |
 | [triib](https://triib.run) | Discover, connect and set up AVB and Milan devices | `brew install --cask scrambletools/tap/triib` |
 | [plaa](https://plaa.run) | Play video and audio files and streams | `brew install --cask scrambletools/tap/plaa` |
+| [foon](https://foon.run) | Video chat over WebRTC and AVB networks | `brew install --cask scrambletools/tap/foon` |
+| [dreem](https://dreem.run) | Interactive 3D robot simulator | `brew install --cask scrambletools/tap/dreem` |
 
 Installing by the full name, as above, also tells Homebrew to trust that
 cask from this tap. `brew upgrade` keeps each app current: once a day, a

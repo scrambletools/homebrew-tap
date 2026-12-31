@@ -4,7 +4,7 @@ name: Tests
 # style, then an install and uninstall on macOS.
 on:
   push:
-    branches: [main]
+    branches: [main, linux-update]
   pull_request:
   workflow_dispatch:
 
