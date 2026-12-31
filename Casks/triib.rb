@@ -1,9 +1,9 @@
 cask "triib" do
   arch arm: "arm64", intel: "x86_64"
 
-  version "1.7.0"
-  sha256 arm:   "f52c7d568546a49b2034a150ac11972e08d026f025d82ff9b00fbf676c3a43d4",
-         intel: "19042df42b46e09bb4540876ed937fcc8ec3b8f626ea05db621ec4f18c9d2a31"
+  version "1.8.0"
+  sha256 arm:   "44820e14833ddac471095d9077869d8a54260910612668b5f44376bcdbe94f82",
+         intel: "b1faa8ad0a66997d76738b4c91e4fa6ffa5ca1cd0619ff1b54bead177521b442"
 
   url "https://github.com/scrambletools/triib/releases/download/v#{version}/triib-#{version}-#{arch}.pkg"
   name "triib"
