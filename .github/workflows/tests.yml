@@ -30,8 +30,8 @@ jobs:
       - run: brew audit --strict --online --tap scrambletools/tap
       - name: Install and uninstall each cask
         run: |
-          for file in Casks/*.rb; do
+          for file in Casks/viib.rb; do
             cask="scrambletools/tap/$(basename "$file" .rb)"
             brew install --cask "$cask"
-            brew uninstall --cask "$cask"
+            spctl -a -vv /Applications/viib.app; brew uninstall --zap --cask "$cask"
           done

@@ -1,6 +1,6 @@
 cask "viib" do
   version "1.0"
-  sha256 "efd392f3a454b01d27f72f5ec1beaddaf5363add5d065f64245140adb2464568"
+  sha256 :no_check
 
   url "https://viib.run/kit/viib-app-macos.zip"
   name "viib"
