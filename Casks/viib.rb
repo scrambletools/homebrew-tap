@@ -1,6 +1,6 @@
 cask "viib" do
   version "1.0.0"
-  sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+  sha256 "c54a377e27624fe58fc608446482bc7d1fa8ff209890a8d074a8102d48e0cdc7"
 
   url "https://github.com/scrambletools/viib-releases/releases/download/v#{version}/viib-#{version}-macos.zip"
   name "viib"
