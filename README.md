@@ -1,7 +1,7 @@
 # Scramble Tools' Homebrew tap
 
 Homebrew casks for the Scramble Tools apps, each installing the signed and
-notarized macOS build from the app's own GitHub release, or from viib.run for viib.
+notarized macOS build from the app's own GitHub release.
 
 | App | What it is | Install |
 |---|---|---|

@@ -1,17 +1,15 @@
 cask "viib" do
-  version "1.0"
+  version "1.0.0"
   sha256 "0000000000000000000000000000000000000000000000000000000000000000"
 
-  url "https://viib.run/kit/macos/#{version}/viib-app-macos.zip"
+  url "https://github.com/scrambletools/viib-releases/releases/download/v#{version}/viib-#{version}-macos.zip"
   name "viib"
   desc "Make personal apps in seconds and run them everywhere"
   homepage "https://viib.run/"
 
   livecheck do
-    url "https://viib.run/kit/macos/releases.json"
-    strategy :json do |json|
-      json["latest"]
-    end
+    url :url
+    strategy :github_latest
   end
 
   depends_on macos: :sonoma
