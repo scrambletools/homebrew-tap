@@ -29,17 +29,24 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for file in Casks/*.rb; do
+          update() {
+            file=$1
             name=$(basename "$file" .rb)
             cask="scrambletools/tap/$name"
-            check=$(brew livecheck --cask --json "$cask")
+            check=$(brew livecheck --cask --json "$cask") || return 1
+            latest=$(jq -er '.[0].version.latest' <<<"$check") || return 1
             if [ "$(jq -r '.[0].version.outdated' <<<"$check")" != true ]; then
               echo "$name: $(jq -r '.[0].version.current' <<<"$check") is the latest"
-              continue
+              return 0
             fi
-            latest=$(jq -r '.[0].version.latest' <<<"$check")
-            brew bump-cask-pr --write-only --no-audit --version "$latest" "$cask"
-            brew audit --cask --strict --online --except=token_conflicts "$cask"
-            git commit -m "update: $name $latest" -- "$file"
+            brew bump-cask-pr --write-only --no-audit --version "$latest" "$cask" &&
+              brew audit --cask --strict --online --except=token_conflicts "$cask" &&
+              git commit -m "update: $name $latest" -- "$file"
+          }
+          # An app that fails is left as it was, and the others still move.
+          failed=
+          for file in Casks/*.rb; do
+            update "$file" || { failed="$failed $(basename "$file" .rb)"; git checkout -- "$file"; }
           done
           git push
+          [ -z "$failed" ] || { echo "::error::Not updated:$failed"; exit 1; }
